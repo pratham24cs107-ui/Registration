@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <aside class="side">
+            <h1>Student Registration</h1>
+            <p>Fill in your details to complete your registration.</p>
+            <ul>
+                <li>Personal details</li>
+                <li>Course and hobbies</li>
+                <li>Account security</li>
+            </ul>
+        </aside>
+
+        <form id="registrationForm" action="process.php" method="POST">
+
+            <fieldset>
+                <legend>Personal details</legend>
+                <div class="grid">
+                    <div class="form-group full">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required maxlength="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required maxlength="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" placeholder="Enter your address" rows="3" required maxlength="300"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Course and hobbies</legend>
+                <div class="grid">
+                    <div class="form-group full">
+                        <label for="course">Select Course</label>
+                        <select id="course" name="course" required>
+                            <option value="">Select Course</option>
+                            <option value="Computer Science Engineering">Computer Science Engineering</option>
+                            <option value="Information Science">Information Science</option>
+                            <option value="Electronics and Communication">Electronics and Communication</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Hobbies</label>
+                        <div class="hobbies">
+                            <label><input type="checkbox" name="hobbies[]" value="Reading"> <span>Reading</span></label>
+                            <label><input type="checkbox" name="hobbies[]" value="Drawing"> <span>Drawing</span></label>
+                            <label><input type="checkbox" name="hobbies[]" value="Sports"> <span>Sports</span></label>
+                            <label><input type="checkbox" name="hobbies[]" value="Music"> <span>Music</span></label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Account security</legend>
+                <div class="grid">
+                    <div class="form-group full">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a password" minlength="8" maxlength="72" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit"><span>Submit Registration</span></button>
+
+            <p class="form-footer">Please check your details before submitting.</p>
+
+        </form>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
